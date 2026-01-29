@@ -1,0 +1,53 @@
+# 今日头条自动发布配置
+
+# 发布配置
+publish:
+  # 每天发布时间（24小时制，可设置多个时间）
+  schedule:
+    - "08:00"    # 早间新闻
+    - "12:00"    # 午间快讯
+    - "18:00"    # 晚间总结
+  # 新闻数量
+  newsCount: 5
+  # 是否自动发布
+  autoPublish: false
+
+# 新闻源配置
+sources:
+  tech:
+    enabled: true
+    keywords:
+      - "AI"
+      - "人工智能"
+      - "ChatGPT"
+      - "科技"
+      - "互联网"
+      - "数码"
+    maxNews: 5
+    
+  finance:
+    enabled: true
+    keywords:
+      - "股市"
+      - "财经"
+      - "投资"
+      - "经济"
+      - "基金"
+      - "Crypto"
+    maxNews: 5
+
+# 今日头条API配置
+toutiao:
+  apiKey: "${TOUTIAO_API_KEY}"
+  apiSecret: "${TOUTIAO_API_SECRET}"
+  enable: false  # 需申请API权限
+
+# 存储配置
+storage:
+  type: "file"  # file 或 database
+  path: "./data"
+
+# Clawdbot集成
+clawdbot:
+  enabled: true
+  skillPath: "./skills"
